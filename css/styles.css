@@ -1,0 +1,376 @@
+:root {
+    --azul: #2c3e50;
+    --grisOscuro: #c7c5bf;
+    --grisClaro: #ebeded;
+    --blanco: #f8faf9;
+}
+
+/* Globales*/
+html {
+    font-size: 62.5%;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-size: 16px;
+    font-family: 'Krub', sans-serif;
+    background-color: var(--blanco);
+    min-width: 32rem;
+}
+
+::-webkit-scrollbar {
+    background-color: var(--azul);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--grisOscuro)
+}
+
+/*Tipografia*/
+h1 {
+    font-size: 4rem;
+    text-align: center;
+    font-weight: lighter;
+    margin: 2rem 0;
+}
+
+h2 {
+    font-size: 3rem;
+    text-align: center;
+}
+
+h3 {
+    font-size: 2rem;
+    text-align: center;
+}
+
+/*Header*/
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    background-color: var(--azul);
+}
+
+.name {
+    color: var(--blanco)
+}
+
+.name span {
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .box-name-img {
+        grid-column: 2;
+    }
+}
+
+.social-media-box {
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-media {
+    border-radius: 50%;
+    height: 4rem;
+    width: 4rem;
+    background-color: var(--blanco);
+    border: 1px solid var(--blanco);
+    transition: transform 0.3s ease;
+}
+
+.social-media:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 720px) {
+    .social-media {
+        height: 2.5rem;
+        width: 2.5rem;
+    }
+
+    header {
+        justify-content: space-evenly;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/*About-me*/
+.aboutMe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10rem auto;
+    max-width: 120rem;
+}
+
+.aboutMe-container {
+    display: flex;
+    width: max(30rem, 90%);
+}
+
+.img-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.img-aboutMe {
+    width: 40rem;
+    height: 40rem;
+    border-radius: 50%;
+}
+
+.info-box {
+    font-size: 2rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.info-text h2 {
+    font-size: 4rem;
+    color: var(--azul);
+    text-align: left;
+}
+
+.info-text p {
+    color: var(--azul);
+    text-align: left;
+}
+
+.boton-cv {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--azul);
+    text-decoration: none;
+    border-radius: .5rem;
+    border: none;
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--blanco);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.boton-cv:hover {
+    background-color: var(--grisOscuro);
+    color: var(--azul);
+}
+
+@media (max-width: 920px) {
+    .aboutMe-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .info-text h2 {
+        text-align: center;
+    }
+
+    .img-aboutMe {
+        width: 25rem;
+        height: 25rem;
+    }
+}
+
+/*Projects*/
+.projects {
+    margin: 10rem auto;
+    max-width: 100rem;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5rem;
+}
+
+/* Tarjetas de proyectos */
+.project-card {
+    border-radius: 2rem;
+    box-shadow: 8px 8px 24px 0px rgba(66, 68, 90, 1);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+    height: 25rem;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Imagen */
+
+.card-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-img img {
+    border-radius: 50%;
+    width: 20rem;
+    height: 20rem;
+    object-fit: cover;
+}
+
+/* Información */
+.project-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--grisClaro);
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: 2rem;
+}
+
+.project-info h3 {
+    margin: 0.5rem 0;
+    color: var(--azul);
+}
+
+.project-info p {
+    font-size: 1.5rem;
+    color: var(--azul);
+    margin-bottom: 1rem;
+}
+
+/* Botones */
+.buttons a {
+    display: inline-block;
+    margin: 0.3rem;
+    padding: 0.7rem 1.2rem;
+    background-color: var(--azul);
+    color: var(--blanco);
+    text-decoration: none;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+    font-size: 1.4rem;
+}
+
+.buttons a:hover {
+    background-color: var(--grisOscuro);
+}
+
+@media (max-width: 1020px) {
+    .projects {
+        max-width: 80%;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 630px) {
+
+    .project-card {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+}
+
+/*Tecnologías*/
+.container-tecs {
+    margin: 5rem auto;
+    width: 70vw;
+}
+
+.tecs-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.tec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.tec:hover {
+    transform: scale(1.1);
+}
+
+.tec h3 {
+    color: var(--azul);
+    font-weight: normal;
+}
+
+.tec-logo {
+    width: 8rem;
+    height: 8rem;
+}
+
+@media (max-width: 440px) {
+
+    .container-tecs {
+        min-width: 32rem;
+    }
+
+    .container-tecs h2 {
+        font-size: 2.5rem;
+    }
+
+    .tecs-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tec-logo {
+        width: 5rem;
+        height: 5rem;
+    }
+}
+
+
+/*Footer*/
+
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background-color: var(--azul);
+    padding: 1rem;
+    height: 5rem;
+    gap: 1rem;
+    min-width: 200px;
+}
+
+.footer p {
+    color: var(--blanco);
+    font-size: 1.6rem;
+}
+
+.footer-icon {
+    width: 3rem;
+    height: 3rem;
+}
+
